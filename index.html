@@ -80,6 +80,54 @@
     .callout { background: #fffbeb; border: 1px solid #fcd34d; border-radius: 8px; padding: 0.75rem 1rem; font-size: 0.85rem; color: #92400e; margin-top: 0.75rem; }
     .callout strong { display: block; margin-bottom: 0.25rem; }
 
+    /* ── Video section ── */
+    .video-section { margin-top: 1.25rem; }
+    .video-section-label {
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--gray-400); margin-bottom: 0.6rem; display: flex;
+      align-items: center; gap: 0.4rem;
+    }
+    .video-card {
+      display: flex; align-items: center; gap: 1rem;
+      border: 1px solid var(--gray-200); border-radius: 8px;
+      padding: 0.75rem 1rem; background: var(--gray-100);
+      text-decoration: none; color: inherit;
+      transition: all 0.15s; cursor: default;
+    }
+    .video-card.live { cursor: pointer; background: var(--white); }
+    .video-card.live:hover { border-color: #f87171; background: #fff5f5; }
+    .video-thumb {
+      width: 72px; height: 44px; border-radius: 6px;
+      background: #1a1a1a; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .video-thumb-soon {
+      width: 72px; height: 44px; border-radius: 6px;
+      background: repeating-linear-gradient(
+        -45deg, #e8e8e8, #e8e8e8 4px, #f0f0f0 4px, #f0f0f0 12px
+      );
+      flex-shrink: 0; display: flex; align-items: center;
+      justify-content: center; font-size: 0.65rem;
+      color: var(--gray-400); font-weight: 600; letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .play-btn {
+      width: 24px; height: 24px; background: rgba(255,255,255,0.9);
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; font-size: 0.6rem; padding-left: 2px;
+    }
+    .video-meta { flex: 1; }
+    .video-meta strong { font-size: 0.85rem; display: block; color: var(--black); }
+    .video-meta span { font-size: 0.75rem; color: var(--gray-400); }
+    .video-badge {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 0.18rem 0.45rem;
+      border-radius: 4px; flex-shrink: 0;
+    }
+    .video-badge.soon { background: var(--gray-200); color: var(--gray-400); }
+    .video-badge.live-badge { background: #fee2e2; color: #dc2626; }
+
     /* ── Agent bar ── */
     .agent-bar {
       display: flex; align-items: center; gap: 0.85rem;
@@ -184,6 +232,7 @@ const STEPS = [
   {
     title: "Create your accounts",
     subtitle: "GitHub · Vercel · Supabase · Resend",
+    video: { title: "Setting up your four accounts in under 5 minutes", duration: "4:32", url: null },
     body: `
       <p>You need four free accounts. Use the same email for all of them — it makes connecting them much easier later.</p>
       <h4>Sign up at each of these</h4>
@@ -213,6 +262,7 @@ const STEPS = [
   {
     title: "Install VS Code and Claude Code",
     subtitle: "Your workspace and AI assistant",
+    video: { title: "Installing VS Code and Claude Code step by step", duration: "6:15", url: null },
     body: `
       <p>VS Code is the text editor where you write code. Claude Code is an extension that lets you talk to an AI directly inside it — like having a developer sitting next to you.</p>
       <h4>Step by step</h4>
@@ -243,6 +293,7 @@ const STEPS = [
   {
     title: "Install the developer tools",
     subtitle: "Git · Node.js · GitHub CLI · Vercel CLI · Supabase CLI",
+    video: { title: "Installing all five tools with one prompt", duration: "5:48", url: null },
     body: `
       <p>These are the programs Claude uses behind the scenes to create files, talk to GitHub, and deploy your app. You install them once and never think about them again.</p>
       <h4>Open Claude Code and paste this prompt</h4>
@@ -271,6 +322,7 @@ Claude will create a folder at ~/.npm-global and update your PATH — no admin p
   {
     title: "Sign in to GitHub, Vercel, and Supabase",
     subtitle: "From your terminal — one prompt does all three",
+    video: { title: "Authorising your terminal with all three services", duration: "4:10", url: null },
     body: `
       <p>Now you tell each service "this is my computer." Claude opens a browser tab for each one, you click Approve, and your terminal is authorised to push code and manage databases.</p>
       <h4>Paste this into Claude Code</h4>
@@ -297,6 +349,7 @@ Claude will create a folder at ~/.npm-global and update your PATH — no admin p
   {
     title: "Deploy your first site",
     subtitle: "Empty folder → live URL in one prompt",
+    video: { title: "From empty folder to live URL in 60 seconds", duration: "3:55", url: null },
     body: `
       <p>This is the moment it clicks. Claude creates a file, puts it in GitHub, and publishes it to a real URL — all from one instruction.</p>
       <h4>Paste this into Claude Code</h4>
@@ -323,6 +376,7 @@ Claude will create a folder at ~/.npm-global and update your PATH — no admin p
   {
     title: "Create your Supabase database",
     subtitle: "One browser step, then everything from the terminal",
+    video: { title: "Creating and linking a Supabase project", duration: "7:20", url: null },
     body: `
       <p>Supabase gives you a real PostgreSQL database for free. You create the project in the browser once, then Claude controls everything from the terminal.</p>
       <h4>In the Supabase dashboard (browser)</h4>
@@ -356,6 +410,7 @@ Claude will create a folder at ~/.npm-global and update your PATH — no admin p
   {
     title: "Create your database tables",
     subtitle: "Describe what you want — Claude writes the SQL",
+    video: { title: "Creating database tables using plain English prompts", duration: "5:30", url: null },
     body: `
       <p>From now on, every database change starts as a plain-English prompt. Claude writes a migration file, you review it, then Claude pushes it to your live database. No SQL knowledge required.</p>
       <h4>Create the notes table</h4>
@@ -384,6 +439,7 @@ Claude will create a folder at ~/.npm-global and update your PATH — no admin p
   {
     title: "Lock the database with Row Level Security",
     subtitle: "The most important security step — do not skip it",
+    video: { title: "What RLS is and why it matters for your app", duration: "6:45", url: null },
     body: `
       <p>By default anyone who finds your database key can read or delete everything. Row Level Security flips the default to "no access" — you then add back exactly the access you want.</p>
       <h4>Paste this into Claude Code</h4>
@@ -410,6 +466,7 @@ Claude will create a folder at ~/.npm-global and update your PATH — no admin p
   {
     title: "Build the live notes app",
     subtitle: "Browser → Vercel → Supabase → back to browser",
+    video: { title: "The full browser → Vercel → Supabase loop explained", duration: "8:12", url: null },
     body: `
       <p>This is the full loop made real. Your page loads from Vercel, fetches notes from Supabase, and lets anyone post new ones. Send the link to a friend and they see your notes instantly.</p>
       <h4>First — find your Supabase URL and anon key</h4>
@@ -441,6 +498,7 @@ Claude will create a folder at ~/.npm-global and update your PATH — no admin p
   {
     title: "Add email sharing with Resend",
     subtitle: "Each note gets a Share via email button",
+    video: { title: "Wiring Resend into your app for real email delivery", duration: "7:05", url: null },
     body: `
       <p>Resend is a service that sends emails reliably. You wire it into the notes app so anyone can share a note by typing an email address and hitting send.</p>
       <h4>First — get your Resend API key</h4>
@@ -473,6 +531,7 @@ Claude will create a folder at ~/.npm-global and update your PATH — no admin p
   {
     title: "See live email activity in your app",
     subtitle: "Delivered · Opened · Clicked — right inside each note",
+    video: { title: "Building a live activity feed with webhooks", duration: "9:30", url: null },
     body: `
       <p>Resend pings your app the moment an email is delivered, opened, or clicked. You store those events in Supabase and show them live under each note — no dashboard needed.</p>
       <h4>Part 1 — Build the activity feed</h4>
@@ -589,6 +648,22 @@ function buildSteps() {
             <div class="ts-body" id="ts-body-${n}">
               ${qaHTML}
             </div>
+          </div>
+
+          <div class="video-section">
+            <div class="video-section-label">▶ Video walkthrough</div>
+            ${s.video.url
+              ? `<a class="video-card live" href="${s.video.url}" target="_blank" rel="noopener">
+                  <div class="video-thumb"><span class="play-btn">▶</span></div>
+                  <div class="video-meta"><strong>${s.video.title}</strong><span>${s.video.duration}</span></div>
+                  <span class="video-badge live-badge">Watch</span>
+                </a>`
+              : `<div class="video-card">
+                  <div class="video-thumb-soon">Soon</div>
+                  <div class="video-meta"><strong>${s.video.title}</strong><span>${s.video.duration} · Coming soon</span></div>
+                  <span class="video-badge soon">Soon</span>
+                </div>`
+            }
           </div>
 
           <div class="agent-bar">
