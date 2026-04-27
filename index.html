@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pioneer Species — Week Two</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #ffffff;
+      --gray-100: #f5f5f5;
+      --gray-200: #e8e8e8;
+      --gray-400: #aaa;
+      --gray-600: #666;
+      --green: #1a7a3a;
+      --green-light: #e8f5ed;
+      --accent: #0a0a0a;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--gray-100);
+      color: var(--black);
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 3rem 1.5rem 2rem;
+      text-align: center;
+    }
+    header .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      margin-bottom: 0.75rem;
+    }
+    header h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); font-weight: 700; letter-spacing: -0.03em; }
+    header p  { margin-top: 0.75rem; color: var(--gray-400); font-size: 1rem; max-width: 520px; margin-inline: auto; }
+
+    /* ── Progress bar ── */
+    .progress-wrap {
+      background: var(--black);
+      padding: 0 1.5rem 1.5rem;
+      text-align: center;
+    }
+    .progress-label { font-size: 0.78rem; color: var(--gray-400); margin-bottom: 0.5rem; }
+    .progress-track {
+      height: 6px; border-radius: 3px;
+      background: #333; max-width: 520px; margin: 0 auto;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: #4ade80;
+      width: 0%; transition: width 0.4s ease;
+      border-radius: 3px;
+    }
+
+    /* ── Main container ── */
+    main { max-width: 720px; margin: 2rem auto; padding: 0 1rem 4rem; }
+
+    /* ── Intro card ── */
+    .intro {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid var(--gray-200);
+    }
+    .intro h2 { font-size: 1.15rem; margin-bottom: 0.75rem; }
+    .intro p  { color: var(--gray-600); font-size: 0.95rem; margin-bottom: 0.5rem; }
+    .intro ul { padding-left: 1.2rem; color: var(--gray-600); font-size: 0.95rem; }
+    .intro ul li { margin-bottom: 0.3rem; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .badge {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 0.25rem 0.6rem;
+      border-radius: 4px; background: var(--gray-100); color: var(--gray-600);
+      border: 1px solid var(--gray-200);
+    }
+
+    /* ── Step card ── */
+    .step {
+      background: var(--white);
+      border-radius: 12px;
+      border: 1px solid var(--gray-200);
+      margin-bottom: 1rem;
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    .step:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+    .step.done { border-color: #86efac; }
+    .step.done .step-header { background: var(--green-light); }
+
+    .step-header {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1.1rem 1.25rem; cursor: pointer;
+      user-select: none;
+    }
+    .step-num {
+      width: 2rem; height: 2rem; border-radius: 50%;
+      background: var(--gray-100); border: 2px solid var(--gray-200);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.8rem; font-weight: 700; flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .step.done .step-num {
+      background: var(--green); border-color: var(--green); color: white;
+      font-size: 1rem;
+    }
+    .step-title { flex: 1; font-weight: 600; font-size: 0.95rem; }
+    .step-subtitle { font-size: 0.78rem; color: var(--gray-400); font-weight: 400; margin-top: 0.1rem; }
+    .step-chevron {
+      font-size: 0.7rem; color: var(--gray-400);
+      transition: transform 0.2s;
+    }
+    .step.open .step-chevron { transform: rotate(180deg); }
+
+    .step-body { display: none; padding: 0 1.25rem 1.25rem; border-top: 1px solid var(--gray-200); }
+    .step.open .step-body { display: block; }
+
+    .step-body p  { font-size: 0.92rem; color: var(--gray-600); margin-top: 0.9rem; }
+    .step-body h4 { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-400); margin-top: 1.25rem; margin-bottom: 0.4rem; }
+
+    /* ── Prompt block ── */
+    .prompt-block {
+      background: #0f1117;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-top: 0.5rem;
+      position: relative;
+    }
+    .prompt-block pre {
+      color: #e2e8f0;
+      font-family: "SF Mono", "Fira Code", monospace;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.6;
+    }
+    .copy-btn {
+      position: absolute; top: 0.6rem; right: 0.6rem;
+      background: #2d3748; color: #a0aec0; border: none;
+      padding: 0.25rem 0.6rem; border-radius: 4px;
+      font-size: 0.72rem; cursor: pointer; transition: all 0.15s;
+    }
+    .copy-btn:hover { background: #4a5568; color: white; }
+    .copy-btn.copied { background: var(--green); color: white; }
+
+    /* ── Checklist ── */
+    .checklist { list-style: none; margin-top: 0.75rem; }
+    .checklist li {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      font-size: 0.88rem; color: var(--gray-600); padding: 0.25rem 0;
+    }
+    .checklist li::before {
+      content: "○"; color: var(--gray-400); flex-shrink: 0;
+      margin-top: 0.05rem;
+    }
+
+    /* ── Done button ── */
+    .mark-done-btn {
+      margin-top: 1.25rem; width: 100%;
+      padding: 0.65rem; border-radius: 8px;
+      border: 2px solid var(--gray-200);
+      background: var(--white); color: var(--gray-600);
+      font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mark-done-btn:hover { border-color: var(--green); color: var(--green); background: var(--green-light); }
+    .step.done .mark-done-btn {
+      border-color: var(--green); background: var(--green);
+      color: white;
+    }
+
+    /* ── Callout ── */
+    .callout {
+      background: #fffbeb; border: 1px solid #fcd34d;
+      border-radius: 8px; padding: 0.75rem 1rem;
+      font-size: 0.85rem; color: #92400e; margin-top: 0.75rem;
+    }
+    .callout strong { display: block; margin-bottom: 0.25rem; }
+
+    /* ── Final card ── */
+    .final-card {
+      background: var(--black); color: var(--white);
+      border-radius: 12px; padding: 2.5rem 2rem;
+      text-align: center; margin-top: 2rem;
+    }
+    .final-card h2 { font-size: 1.6rem; letter-spacing: -0.02em; margin-bottom: 0.75rem; }
+    .final-card p  { color: var(--gray-400); font-size: 0.95rem; max-width: 420px; margin: 0 auto; }
+    .final-card .stack { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1.5rem; }
+    .final-card .stack span {
+      background: #1a1a1a; color: var(--gray-400);
+      padding: 0.3rem 0.8rem; border-radius: 6px; font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Pioneer Species</p>
+  <h1>Week Two</h1>
+  <p>Build and deploy a real web app — from zero to live URL — using VS Code, Claude, GitHub, Vercel, and Supabase.</p>
+</header>
+
+<div class="progress-wrap">
+  <p class="progress-label" id="progress-label">0 of 11 steps complete</p>
+  <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+</div>
+
+<main>
+
+  <div class="intro">
+    <h2>What you will build</h2>
+    <p>A live notes app where anyone can post and read short notes — stored in a real database, served from a real URL, with email sharing built in.</p>
+    <p>By the end you will have a working mental model of how modern web apps are built and shipped. Every prompt below is copy-paste ready.</p>
+    <div class="badge-row">
+      <span class="badge">VS Code</span>
+      <span class="badge">Claude Code</span>
+      <span class="badge">GitHub</span>
+      <span class="badge">Vercel</span>
+      <span class="badge">Supabase</span>
+      <span class="badge">Resend</span>
+    </div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="step" id="step-1">
+    <div class="step-header" onclick="toggle(1)">
+      <div class="step-num" id="num-1">1</div>
+      <div>
+        <div class="step-title">Create your accounts</div>
+        <div class="step-subtitle">GitHub · Vercel · Supabase · Resend</div>
+      </div>
+      <span class="step-chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p>You need four free accounts. Use the same email for all of them — it makes connecting them much easier later.</p>
+      <h4>Sign up at each of these</h4>
+      <ul class="checklist">
+        <li><strong>github.com/signup</strong> — where your code lives</li>
+        <li><strong>vercel.com/signup</strong> — click "Continue with GitHub"</li>
+        <li><strong>supabase.com</strong> — sign in with GitHub</li>
+        <li><strong>resend.com/signup</strong> — free, no card needed</li>
+      </ul>
+      <div class="callout">
+        <strong>Same email everywhere.</strong>
+        Vercel imports your GitHub repos automatically when you use the same account. Different emails = extra connection steps.
+      </div>
+      <button class="mark-done-btn" onclick="markDone(1)">✓ Done — I have all four accounts</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step" id="step-2">
+    <div class="step-header" onclick="toggle(2)">
+      <div class="step-num" id="num-2">2</div>
+      <div>
+        <div class="step-title">Install VS Code and Claude Code</div>
+        <div class="step-subtitle">Your workspace and AI assistant</div>
+      </div>
+      <span class="step-chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p>VS Code is the text editor where you write code. Claude Code is an extension that lets you talk to an AI directly inside it — like having a developer sitting next to you.</p>
+      <h4>Step by step</h4>
+      <ul class="checklist">
+        <li>Download VS Code at <strong>code.visualstudio.com</strong> and install it.</li>
+        <li>Open VS Code. Press <strong>Cmd+Shift+X</strong> (Mac) or <strong>Ctrl+Shift+X</strong> (Windows) to open Extensions.</li>
+        <li>Search for <strong>Claude Code</strong> and install it.</li>
+        <li>Sign in with your Anthropic account when prompted.</li>
+        <li>Open a new folder where your project will live (File → Open Folder).</li>
+      </ul>
+      <div class="callout">
+        <strong>How Claude Code works.</strong>
+        You type a plain-English instruction into Claude Code's chat panel. It reads your files, writes code, runs commands, and tells you what it did — all without you leaving VS Code.
+      </div>
+      <button class="mark-done-btn" onclick="markDone(2)">✓ Done — VS Code and Claude Code are installed</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step" id="step-3">
+    <div class="step-header" onclick="toggle(3)">
+      <div class="step-num" id="num-3">3</div>
+      <div>
+        <div class="step-title">Install the developer tools</div>
+        <div class="step-subtitle">Git · Node.js · GitHub CLI · Vercel CLI · Supabase CLI</div>
+      </div>
+      <span class="step-chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p>These are the programs Claude will use behind the scenes to create files, talk to GitHub, and deploy your app. You install them once and never think about them again.</p>
+      <h4>Open Claude Code and paste this prompt</h4>
+      <div class="prompt-block">
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Install Homebrew on my Mac if it is missing. Then use it to install Git, Node.js LTS, the GitHub CLI (gh), the Vercel CLI, and the Supabase CLI. After each install, verify it worked by printing the version. If anything fails, explain the error and try a fix.</pre>
+      </div>
+      <p>When Claude finishes, you should see five version numbers printed — one for each tool. That is your sign-off that everything is ready.</p>
+      <div class="callout">
+        <strong>On macOS beta (Tahoe, Sequoia preview, etc.)?</strong>
+        Homebrew sometimes breaks on pre-release macOS. If you see an error, paste this instead: "I am on a macOS beta where Homebrew is not available. Install Node.js LTS directly from nodejs.org, then install the GitHub CLI, Vercel CLI, and Supabase CLI globally with npm."
+      </div>
+      <button class="mark-done-btn" onclick="markDone(3)">✓ Done — I see five version numbers</button>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step" id="step-4">
+    <div class="step-header" onclick="toggle(4)">
+      <div class="step-num" id="num-4">4</div>
+      <div>
+        <div class="step-title">Sign in to GitHub, Vercel, and Supabase</div>
+        <div class="step-subtitle">From your terminal — one prompt does all three</div>
+      </div>
+      <span class="step-chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p>Now you tell each service "this is my computer." Claude opens a browser tab for each one, you click Approve, and that's it — your terminal is now authorised to push code and create databases.</p>
+      <h4>Paste this into Claude Code</h4>
+      <div class="prompt-block">
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Log me into GitHub, Vercel, and Supabase from the terminal. Use the GitHub CLI (gh auth login), the Vercel CLI (vercel login), and the Supabase CLI (supabase login). For each one, tell me what to click or approve in the browser, and confirm I am logged in afterward.</pre>
+      </div>
+      <p>You will approve three browser pop-ups — one per service. After each one, Claude confirms you are logged in.</p>
+      <button class="mark-done-btn" onclick="markDone(4)">✓ Done — logged in to all three</button>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step" id="step-5">
+    <div class="step-header" onclick="toggle(5)">
+      <div class="step-num" id="num-5">5</div>
+      <div>
+        <div class="step-title">Deploy your first site</div>
+        <div class="step-subtitle">Empty folder → live URL in one prompt</div>
+      </div>
+      <span class="step-chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p>This is the moment it clicks. Claude creates a file, puts it in GitHub, and publishes it to a real URL — all from one instruction.</p>
+      <h4>Paste this into Claude Code</h4>
+      <div class="prompt-block">
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Make a new folder called hello-pioneer with a simple index.html that says "hello from Pioneer Species" in a big heading. Initialize a Git repo, make the first commit, create a public GitHub repository for it using the GitHub CLI, and push. Then deploy it to Vercel with the default settings, and print the live URL when it is ready.</pre>
+      </div>
+      <p>Look for a URL ending in <strong>.vercel.app</strong>. Click it. It should say "hello from Pioneer Species." From this point on, every push to your main branch redeploys automatically — you never run a deploy command again.</p>
+      <button class="mark-done-btn" onclick="markDone(5)">✓ Done — I see a live URL</button>
+    </div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="step" id="step-6">
+    <div class="step-header" onclick="toggle(6)">
+      <div class="step-num" id="num-6">6</div>
+      <div>
+        <div class="step-title">Create your Supabase database</div>
+        <div class="step-subtitle">One browser step, then everything from the terminal</div>
+      </div>
+      <span class="step-chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p>Supabase gives you a real PostgreSQL database for free. You create the project in the browser once, then Claude controls everything from the terminal — you never click "New Table" in a dashboard again.</p>
+      <h4>In the Supabase dashboard (browser)</h4>
+      <ul class="checklist">
+        <li>Go to <strong>supabase.com/dashboard</strong> → New Project</li>
+        <li>Name it <strong>pioneer-notes</strong> and generate a database password</li>
+        <li>Copy the <strong>Project Reference</strong> (looks like a short random string)</li>
+        <li>Keep the browser tab open — you will need the password in a moment</li>
+      </ul>
+      <h4>Back in Claude Code — save your credentials safely</h4>
+      <div class="prompt-block">
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Create a .env file at the project root if it does not exist, and make sure it is listed in .gitignore. Add two empty variables to it: SUPABASE_PROJECT_REF= and SUPABASE_DB_PASSWORD=. Open the file in the editor so I can paste the values in myself. Do not ask me to paste the password into the chat.</pre>
+      </div>
+      <p>Claude opens the file. Paste your project ref and password in, then save. Then paste this second prompt:</p>
+      <div class="prompt-block">
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Run supabase init to create the supabase folder if it does not exist. Then read SUPABASE_PROJECT_REF and SUPABASE_DB_PASSWORD from my .env and use them to run supabase link. Do not ask me to paste the password into the chat, it is already in .env. Confirm the link succeeded by listing the project info.</pre>
+      </div>
+      <div class="callout">
+        <strong>Never paste secrets into the chat.</strong>
+        Anything you type in Claude's chat box is saved in conversation logs. Passwords and API keys go in the .env file only — Claude can read them from there.
+      </div>
+      <button class="mark-done-btn" onclick="markDone(6)">✓ Done — Supabase is linked</button>
+    </div>
+  </div>
+
+  <!-- STEP 7 -->
+  <div class="step" id="step-7">
+    <div class="step-header" onclick="toggle(7)">
+      <div class="step-num" id="num-7">7</div>
+      <div>
+        <div class="step-title">Create your database tables</div>
+        <div class="step-subtitle">Describe what you want — Claude writes the SQL</div>
+      </div>
+      <span class="step-chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p>From now on, every database change starts as a plain-English prompt. Claude writes a migration file (a SQL script), you review it, then Claude pushes it to your live database. No SQL knowledge required.</p>
+      <h4>Create the notes table</h4>
+      <div class="prompt-block">
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Create a simple database structure for a note-taking app I am building. Write it as a Supabase migration, push it to my remote database with supabase db push, and confirm the table exists.</pre>
+      </div>
+      <h4>Add a title column</h4>
+      <div class="prompt-block">
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Create a new Supabase migration that adds a "title" column to my notes table. Make it text, required, with no default. Push the migration and confirm the column exists.</pre>
+      </div>
+      <p>Every schema change becomes a file in your repo. You can always see exactly how your database got to its current state.</p>
+      <button class="mark-done-btn" onclick="markDone(7)">✓ Done — notes table exists with a title column</button>
+    </div>
+  </div>
+
+  <!-- STEP 8 -->
+  <div class="step" id="step-8">
+    <div class="step-header" onclick="toggle(8)">
+      <div class="step-num" id="num-8">8</div>
+      <div>
+        <div class="step-title">Lock the database with Row Level Security</div>
+        <div class="step-subtitle">The most important security step — do not skip it</div>
+      </div>
+      <span class="step-chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p>By default, anyone who finds your database key can read or delete everything. Row Level Security (RLS) flips the default to "no access," and then you add back exactly the access you want — nothing more.</p>
+      <h4>Paste this into Claude Code</h4>
+      <div class="prompt-block">
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Create a new Supabase migration called enable_rls_on_notes that enables Row-Level Security on my notes table and adds two policies: "anyone can read notes" for SELECT, and "anyone can write a note" for INSERT. Push the migration with supabase db push and list the policies on the notes table to confirm RLS is on and both policies exist.</pre>
+      </div>
+      <div class="callout">
+        <strong>Rule of thumb.</strong>
+        Turn RLS on for every table you create, immediately. Then add policies one action at a time. If you skip this, your database key is basically a public admin key.
+      </div>
+      <button class="mark-done-btn" onclick="markDone(8)">✓ Done — RLS is on, two policies confirmed</button>
+    </div>
+  </div>
+
+  <!-- STEP 9 -->
+  <div class="step" id="step-9">
+    <div class="step-header" onclick="toggle(9)">
+      <div class="step-num" id="num-9">9</div>
+      <div>
+        <div class="step-title">Build the live notes app</div>
+        <div class="step-subtitle">Browser → Vercel → Supabase → back to browser</div>
+      </div>
+      <span class="step-chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p>This is the full loop made real. Your page loads from Vercel, fetches notes from Supabase, and lets anyone post new ones. Send the link to a friend — they see your notes and can post back.</p>
+      <h4>First — find your Supabase URL and anon key</h4>
+      <ul class="checklist">
+        <li>Supabase dashboard → your project → <strong>Project URL</strong> (below the project name)</li>
+        <li>Project Settings → API Keys → copy the <strong>anon public</strong> key (not service_role)</li>
+      </ul>
+      <h4>Then paste this into Claude Code</h4>
+      <div class="prompt-block">
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Update my hello-pioneer site so anyone who loads the URL sees the latest notes from my Supabase notes table and can post a new one with a textarea and a submit button. Use the Supabase JavaScript client, and read SUPABASE_URL and SUPABASE_ANON_KEY from environment variables. Make sure .env is in my .gitignore, add SUPABASE_URL= and SUPABASE_ANON_KEY= as empty placeholders, and open the .env file so I can paste the values in myself. Do not ask me to paste them into the chat. Once I save the file, mirror the same two values into my Vercel project env vars using the Vercel CLI, then commit, push, and confirm the live URL reads existing notes and accepts new ones.</pre>
+      </div>
+      <p>Test it for real — send your live URL to a classmate in Discord. They should see your notes and be able to post back. When you refresh, theirs shows up.</p>
+      <button class="mark-done-btn" onclick="markDone(9)">✓ Done — live notes app is working</button>
+    </div>
+  </div>
+
+  <!-- STEP 10 -->
+  <div class="step" id="step-10">
+    <div class="step-header" onclick="toggle(10)">
+      <div class="step-num" id="num-10">10</div>
+      <div>
+        <div class="step-title">Add email sharing with Resend</div>
+        <div class="step-subtitle">Each note gets a "Share via email" button</div>
+      </div>
+      <span class="step-chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p>Resend is a service that sends emails reliably. You wire it into the notes app so anyone can share a note by typing an email address and hitting send.</p>
+      <h4>First — get your Resend API key (browser)</h4>
+      <ul class="checklist">
+        <li>Log in at <strong>resend.com</strong> → API Keys → Create API Key</li>
+        <li>Name it <strong>pioneer-dev</strong>, give it Full Access, click Add</li>
+        <li>Copy the key — it starts with <strong>re_</strong></li>
+      </ul>
+      <h4>Then paste this into Claude Code</h4>
+      <div class="prompt-block">
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Connect my project to Resend and wire it into my notes app so users can share a note via email. Create a .env file at the project root if one does not exist, add a RESEND_API_KEY= placeholder, and make sure .env is in my .gitignore. Open the .env file in the editor so I can paste the API key in myself. Do not ask me to paste the API key into the chat, it is a secret. Once I save the file, mirror RESEND_API_KEY into my Vercel env vars using the Vercel CLI. Then add a "Share via email" button next to each note in the notes app. Clicking it should ask the user for a recipient email address, then send a nicely-designed HTML email from Resend that includes the note body, a clean header with the app name, and a link back to the live notes page. Server-side only: the API key must never appear in client code. Commit, push, confirm the live URL works, then walk me through sending a test share to my own inbox.</pre>
+      </div>
+      <div class="callout">
+        <strong>Free tier note.</strong>
+        Resend's free plan only delivers to the email you signed up with until you verify a custom domain. Use your own address for testing.
+      </div>
+      <button class="mark-done-btn" onclick="markDone(10)">✓ Done — I received a test email</button>
+    </div>
+  </div>
+
+  <!-- STEP 11 -->
+  <div class="step" id="step-11">
+    <div class="step-header" onclick="toggle(11)">
+      <div class="step-num" id="num-11">11</div>
+      <div>
+        <div class="step-title">See live email activity in your app</div>
+        <div class="step-subtitle">Delivered · Opened · Clicked — right inside each note</div>
+      </div>
+      <span class="step-chevron">▼</span>
+    </div>
+    <div class="step-body">
+      <p>Resend can ping your app the moment an email is delivered, opened, or clicked. We store those events in Supabase and show them live under each note — no dashboard needed.</p>
+      <h4>Part 1 — Build the activity feed</h4>
+      <div class="prompt-block">
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>Add a live email activity view to my notes app. Create a Supabase migration for an email_events table with columns for id, message_id, note_id, recipient, event_type, and created_at, and push it. When I send a share-via-email, insert a "sent" row and tag the outbound email with the note_id (use Resend's headers or tags so the webhook can link events back to the right note). Create a webhook endpoint at /api/resend-webhook that accepts POST from Resend, parses the JSON body, looks up the note_id by message_id, and inserts one row per event (email.delivered, email.opened, email.clicked, email.bounced). Then update the notes app UI so each note shows a small activity feed under its "Share via email" section, listing every recipient and their latest status with relative timestamps. Commit, push, and print the public URL of the webhook endpoint so I can paste it into the Resend dashboard.</pre>
+      </div>
+      <h4>Part 2 — Register the webhook and add security</h4>
+      <ul class="checklist">
+        <li>Go to <strong>resend.com → Webhooks → Add Webhook</strong></li>
+        <li>Paste your webhook URL (Claude printed it in Part 1)</li>
+        <li>Tick: email.delivered, email.opened, email.clicked, email.bounced</li>
+        <li>Click Create — then copy the signing secret (starts with <strong>whsec_</strong>)</li>
+      </ul>
+      <div class="prompt-block">
+        <button class="copy-btn" onclick="copyPrompt(this)">Copy</button>
+        <pre>My webhook endpoint is already deployed at my Vercel URL. Walk me through registering the public URL in the Resend dashboard under Webhooks, subscribing to email.delivered, email.opened, email.clicked, and email.bounced events, and saving the signing secret as RESEND_WEBHOOK_SECRET in my local .env and in my Vercel env vars. Then add signature verification to the handler so unsigned or mismatched requests get rejected with a 401 before anything hits the database.</pre>
+      </div>
+      <p>Test it: share a note to your own email. Within seconds the activity feed flips from <strong>· sent</strong> to <strong>✓ delivered</strong>. Open the email → <strong>👁 opened</strong>. Click the link → <strong>↗ clicked</strong>.</p>
+      <button class="mark-done-btn" onclick="markDone(11)">✓ Done — I see delivered/opened/clicked in the app</button>
+    </div>
+  </div>
+
+  <!-- Final card -->
+  <div class="final-card" id="final-card" style="display:none">
+    <h2>You built a real app.</h2>
+    <p>Not a tutorial exercise — an actual live product with a database, authentication, email delivery, and real-time activity tracking. That is the full stack.</p>
+    <div class="stack">
+      <span>VS Code</span>
+      <span>Claude Code</span>
+      <span>Git + GitHub</span>
+      <span>Vercel</span>
+      <span>Supabase</span>
+      <span>Resend</span>
+    </div>
+  </div>
+
+</main>
+
+<script>
+  const TOTAL = 11
+  const done = new Set(JSON.parse(localStorage.getItem('ps-done') || '[]'))
+
+  function save() {
+    localStorage.setItem('ps-done', JSON.stringify([...done]))
+  }
+
+  function updateProgress() {
+    const count = done.size
+    document.getElementById('progress-label').textContent =
+      count === TOTAL ? 'All steps complete — you shipped a real app!' :
+      `${count} of ${TOTAL} steps complete`
+    document.getElementById('progress-fill').style.width = `${(count / TOTAL) * 100}%`
+    document.getElementById('final-card').style.display = count === TOTAL ? 'block' : 'none'
+  }
+
+  function toggle(n) {
+    const el = document.getElementById(`step-${n}`)
+    el.classList.toggle('open')
+  }
+
+  function markDone(n) {
+    const el  = document.getElementById(`step-${n}`)
+    const num = document.getElementById(`num-${n}`)
+    if (done.has(n)) {
+      done.delete(n)
+      el.classList.remove('done')
+      num.textContent = n
+    } else {
+      done.add(n)
+      el.classList.add('done')
+      el.classList.remove('open')
+      num.textContent = '✓'
+    }
+    save()
+    updateProgress()
+  }
+
+  function copyPrompt(btn) {
+    const text = btn.nextElementSibling.textContent
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'Copied!'
+      btn.classList.add('copied')
+      setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied') }, 2000)
+    })
+  }
+
+  // Restore state
+  done.forEach(n => {
+    const el  = document.getElementById(`step-${n}`)
+    const num = document.getElementById(`num-${n}`)
+    if (el) { el.classList.add('done'); num.textContent = '✓' }
+  })
+  updateProgress()
+
+  // Open first incomplete step automatically
+  for (let i = 1; i <= TOTAL; i++) {
+    if (!done.has(i)) { document.getElementById(`step-${i}`).classList.add('open'); break }
+  }
+</script>
+
+</body>
+</html>
